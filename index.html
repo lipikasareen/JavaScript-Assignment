@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Product Information</title>
+
+    <style>
+        /* Element Selector */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #176b68;
+        }
+
+        /* Class Selector */
+        .product-card {
+            background-color: white;
+            width: 80%;
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 25px;
+            border: 2px solid #176b68;
+            border-radius: 12px;
+            box-sizing: border-box;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .product-image {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+        }
+
+        .product-details {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* ID Selector */
+        #price {
+            color: green;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #176b68;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d4947;
+        }
+
+        input {
+            padding: 8px;
+            width: 70px;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 600px) {
+            .product-card {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+
+            .product-details {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Product Information</h1>
+
+    <div class="product-card">
+
+        <img class="product-image" src="https://placehold.co/180x180?text=Wireless+Mouse" alt="Wireless Mouse">
+
+        <div class="product-details">
+
+            <h2>Wireless Mouse</h2>
+
+            <p>
+                Experience smooth and comfortable working
+                with this high-quality wireless mouse.
+            </p>
+
+            <p id="price">Price: ₹800</p>
+
+            <h3>Product Features</h3>
+
+            <ul>
+                <li>Wireless Connectivity</li>
+                <li>Ergonomic Design</li>
+                <li>Long Battery Life</li>
+            </ul>
+
+            <section>
+                <h3>Category</h3>
+                <p>Computer Accessories</p>
+            </section>
+
+            <label for="quantity">Enter Quantity:</label>
+
+            <input type="number" id="quantity" min="1" value="1">
+
+            <br><br>
+
+            <button onclick="calculatePrice()">
+                Calculate Price
+            </button>
+
+            <h3 id="result"></h3>
+
+        </div>
+    </div>
+
+    <script>
+        function calculatePrice() {
+
+            let price = 800;
+
+            let quantity = Number(
+                document.getElementById("quantity").value
+            );
+
+            if (quantity < 1 || !Number.isInteger(quantity)) {
+                document.getElementById("result").innerHTML =
+                    "Please enter a valid quantity.";
+                return;
+            }
+
+            let total = price * quantity;
+
+            document.getElementById("result").innerHTML =
+                "Total Price: ₹" + total;
+        }
+    </script>
+
+</body>
+
+</html>
